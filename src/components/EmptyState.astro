@@ -1,4 +1,11 @@
 ---
-const {title='เนื้อหากำลังอยู่ระหว่างการตรวจทาน',description='เราจะเผยแพร่เมื่อข้อมูลและแหล่งอ้างอิงผ่านการตรวจสอบแล้ว'} = Astro.props;
+import Icon from './Icon.astro';
+const {
+  title = 'กำลังตรวจทานเนื้อหา',
+  description = 'เผยแพร่เมื่อข้อมูลและแหล่งอ้างอิงผ่านการตรวจสอบแล้ว',
+} = Astro.props;
 ---
-<div class="empty-state"><span class="empty-symbol" aria-hidden="true">✦</span><h3>{title}</h3><p>{description}</p></div>
+<div class="empty-state">
+  <span class="empty-icon"><Icon name="book" size={22} /></span>
+  <div><h3>{title}</h3><p>{description}</p></div>
+</div>

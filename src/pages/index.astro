@@ -2,17 +2,55 @@
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
 import EntryCard from '../components/EntryCard.astro';
+import SeriesCard from '../components/SeriesCard.astro';
+import Icon from '../components/Icon.astro';
 import { publicEntries } from '../lib/content';
 import { categories, series } from '../lib/taxonomy';
-const entries=await publicEntries();
-const featured=entries.slice(0,3), originals=entries.filter(e=>e.data.contentType==='video'&&e.data.ownershipType==='original').slice(0,3), selected=entries.filter(e=>e.data.contentType==='video'&&e.data.ownershipType==='selected').slice(0,3), articles=entries.filter(e=>e.data.contentType==='article').slice(0,3);
+const entries = await publicEntries();
+const featured = entries.slice(0, 3);
+const originals = entries.filter(e => e.data.contentType === 'video' && e.data.ownershipType === 'original').slice(0, 3);
+const selected = entries.filter(e => e.data.contentType === 'video' && e.data.ownershipType === 'selected').slice(0, 3);
+const articles = entries.filter(e => e.data.contentType === 'article').slice(0, 3);
+const seriesCount = (id:string) => entries.filter(e => e.data.seriesId === id).length;
 ---
-<Base><section class="hero"><div class="container hero-inner"><h1>แสงแห่ง<span>ความรู้</span><br/>เพื่อชีวิตที่เข้าใจ</h1><p>พื้นที่เรียนรู้อิสลามภาษาไทย ที่ให้ความสำคัญกับความถูกต้อง แหล่งอ้างอิง และการเรียนรู้อย่างค่อยเป็นค่อยไป</p><a class="button" href="/library/">สำรวจคลังความรู้ <span aria-hidden="true">↗</span></a></div></section>
-<section class="section section-alt"><div class="container"><div class="section-head"><div><h2>เนื้อหาแนะนำ</h2><p>สื่อที่ผ่านการตรวจทานและพร้อมสำหรับการเรียนรู้</p></div><a class="text-link" href="/library/">ดูทั้งหมด →</a></div>{featured.length?<div class="entry-grid">{featured.map(e=><EntryCard entry={e}/>)}</div>:<EmptyState/>}</div></section>
-<section class="section"><div class="container"><div class="section-head"><div><h2>ผลงานจาก NUR</h2><p>สื่อที่ NUR ผลิตและรับผิดชอบเนื้อหาเอง</p></div><a class="text-link" href="/videos/?owner=original">ดูวิดีโอ →</a></div>{originals.length?<div class="entry-grid">{originals.map(e=><EntryCard entry={e}/>)}</div>:<EmptyState/>}</div></section>
-<section class="section section-alt"><div class="container"><div class="section-head"><div><h2>วิดีโอคัดสรร</h2><p>จากผู้รู้และองค์กรภายนอก พร้อมระบุเจ้าของและแหล่งที่มา</p></div><a class="text-link" href="/videos/?owner=selected">ดูวิดีโอ →</a></div>{selected.length?<div class="entry-grid">{selected.map(e=><EntryCard entry={e}/>)}</div>:<EmptyState/>}</div></section>
-<section class="section"><div class="container"><div class="section-head"><div><h2>เส้นทางสู่ความรู้</h2><p>เลือกหัวข้อที่สนใจ แล้วเริ่มเรียนรู้ในจังหวะของคุณ</p></div></div><div class="category-grid">{categories.map(([id,label],i)=><a class="category-link" href={`/library/?category=${id}`}><span>{String(i+1).padStart(2,'0')}</span>{label}<span aria-hidden="true">↗</span></a>)}</div></div></section>
-<section class="section section-alt"><div class="container"><div class="section-head"><div><h2>ชุดการเรียนรู้</h2><p>หัวข้อที่จัดเรียงเป็นลำดับ เพื่อเรียนรู้ต่อเนื่อง</p></div><a class="text-link" href="/series/">ดูทุกชุด →</a></div><div class="series-list">{series.slice(0,4).map(s=><a class="series-item" href={`/series/${s.id}/`}><strong>{s.th}</strong><span>{s.title}</span></a>)}</div></div></section>
-<section class="section"><div class="container"><div class="section-head"><div><h2>บทความล่าสุด</h2><p>อ่านเพื่อทำความเข้าใจ พร้อมตรวจสอบแหล่งอ้างอิง</p></div><a class="text-link" href="/articles/">ดูบทความ →</a></div>{articles.length?<div class="entry-grid">{articles.map(e=><EntryCard entry={e}/>)}</div>:<EmptyState/>}</div></section>
-<section class="section section-alt"><div class="container split"><div><h2>เกี่ยวกับ NUR</h2><p class="prose">NUR — แสงแห่งความรู้ เป็นโครงการสื่อความรู้อิสลามภาษาไทยภายใต้ VelaLab เราคัดสรรและจัดระบบความรู้โดยให้ความสำคัญกับความถูกต้อง สิทธิการใช้งาน และการตรวจทานก่อนเผยแพร่</p><a class="button button-outline" href="/about/">รู้จัก NUR</a></div><div class="editorial-panel"><strong>NUR.</strong><p>เรียนรู้อิสลาม เข้าใจชีวิต</p><small>A VelaLab Initiative</small></div></div></section>
-<section class="section"><div class="container"><h2>ติดตาม NUR</h2><p>ช่องทางสังคมออนไลน์จะเพิ่มเมื่อบัญชีทางการพร้อมใช้งาน</p><div class="social-links"><a href="/contact/">ติดต่อเรา ↗</a></div></div></section></Base>
+<Base>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>แสงแห่ง<span>ความรู้</span><span class="hero-second">เพื่อชีวิตที่เข้าใจ</span></h1>
+        <p>พื้นที่เรียนรู้อิสลามภาษาไทย ที่ให้ความสำคัญกับความถูกต้อง แหล่งอ้างอิง และการเรียนรู้อย่างค่อยเป็นค่อยไป</p>
+        <a class="button" href="/library/">สำรวจคลังความรู้ <Icon name="arrow-up-right" size={18} /></a>
+      </div>
+      <img class="hero-art" src="/editorial-arch.svg" alt="" width="600" height="720" decoding="async" />
+    </div>
+  </section>
+  <section class="section section-alt"><div class="container">
+    <div class="section-head"><div><h2>เนื้อหาแนะนำ</h2><p>สื่อที่ผ่านการตรวจทานและพร้อมสำหรับการเรียนรู้</p></div><a class="text-link" href="/library/">ดูทั้งหมด <Icon name="arrow-right" size={18} /></a></div>
+    {featured.length ? <div class="entry-grid">{featured.map(e => <EntryCard entry={e} />)}</div> : <EmptyState />}
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section-head"><div><h2>ผลงานจาก NUR</h2><p>สื่อที่ NUR ผลิตและรับผิดชอบเนื้อหาเอง</p></div><a class="text-link" href="/videos/?owner=original">ดูวิดีโอ <Icon name="arrow-right" size={18} /></a></div>
+    {originals.length ? <div class="entry-grid">{originals.map(e => <EntryCard entry={e} />)}</div> : <EmptyState />}
+  </div></section>
+  <section class="section section-alt"><div class="container">
+    <div class="section-head"><div><h2>วิดีโอคัดสรร</h2><p>จากผู้รู้และองค์กรภายนอก พร้อมระบุเจ้าของและแหล่งที่มา</p></div><a class="text-link" href="/videos/?owner=selected">ดูวิดีโอ <Icon name="arrow-right" size={18} /></a></div>
+    {selected.length ? <div class="entry-grid">{selected.map(e => <EntryCard entry={e} />)}</div> : <EmptyState />}
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section-head"><div><h2>เส้นทางสู่ความรู้</h2><p>เลือกหัวข้อที่สนใจ แล้วเริ่มเรียนรู้ในจังหวะของคุณ</p></div></div>
+    <div class="category-grid">{categories.map(([id,label]) => <a class="category-link" href={`/library/?category=${id}`}>{label}<Icon name="arrow-up-right" size={18} /></a>)}</div>
+  </div></section>
+  <section class="section section-alt"><div class="container">
+    <div class="section-head"><div><h2>ชุดการเรียนรู้</h2><p>หัวข้อที่จัดเรียงเป็นลำดับ เพื่อเรียนรู้ต่อเนื่อง</p></div><a class="text-link" href="/series/">ดูทุกชุด <Icon name="arrow-right" size={18} /></a></div>
+    <div class="series-list">{series.slice(0,4).map(item => <SeriesCard item={item} count={seriesCount(item.id)} />)}</div>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="section-head"><div><h2>บทความล่าสุด</h2><p>อ่านเพื่อทำความเข้าใจ พร้อมตรวจสอบแหล่งอ้างอิง</p></div><a class="text-link" href="/articles/">ดูบทความ <Icon name="arrow-right" size={18} /></a></div>
+    {articles.length ? <div class="entry-grid">{articles.map(e => <EntryCard entry={e} />)}</div> : <EmptyState />}
+  </div></section>
+  <section class="section section-alt"><div class="container split">
+    <div><h2>เกี่ยวกับ NUR</h2><p class="prose">NUR — แสงแห่งความรู้ เป็นโครงการสื่อความรู้อิสลามภาษาไทยภายใต้ VelaLab เราคัดสรรและจัดระบบความรู้โดยให้ความสำคัญกับความถูกต้อง สิทธิการใช้งาน และการตรวจทานก่อนเผยแพร่</p><a class="button button-outline" href="/about/">รู้จัก NUR <Icon name="arrow-up-right" size={18} /></a></div>
+    <div class="editorial-panel"><img src="/editorial-arch.svg" alt="" loading="lazy" decoding="async" /><div><strong>NUR.</strong><p>เรียนรู้อิสลาม เข้าใจชีวิต</p><small>A VelaLab Initiative</small></div></div>
+  </div></section>
+  <section class="section"><div class="container"><h2>ติดตาม NUR</h2><p>ช่องทางสังคมออนไลน์จะเพิ่มเมื่อบัญชีทางการพร้อมใช้งาน</p><div class="social-links"><a href="/contact/">ติดต่อเรา <Icon name="arrow-up-right" size={18} /></a></div></div></section>
+</Base>

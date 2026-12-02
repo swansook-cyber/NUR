@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Abstract editorial arches">
+  <rect width="600" height="720" fill="#123B32"/>
+  <path d="M42 720V307C42 165 157 50 299 50S556 165 556 307v413" fill="none" stroke="#C4A46B" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M96 720V310C96 198 187 107 299 107s203 91 203 203v410" fill="#1E5043"/>
+  <path d="M148 720V313c0-83 67-150 151-150s151 67 151 150v407" fill="#275D4E"/>
+  <path d="M204 720V320c0-52 42-94 95-94s95 42 95 94v400" fill="#123B32"/>
+  <path d="M72 576h456M110 626h380M152 675h294" stroke="#C4A46B" stroke-opacity=".26"/>
+  <circle cx="299" cy="316" r="22" fill="#C4A46B" fill-opacity=".78"/>
+</svg>

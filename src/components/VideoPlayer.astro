@@ -1,9 +1,10 @@
 ---
+import Icon from './Icon.astro';
 const {id, title, orientation='landscape', embedStatus='unknown'}=Astro.props;
 const youtube = `https://www.youtube.com/watch?v=${id}`;
 ---
 <div class:list={['video-player',orientation]} data-id={id} data-title={title} data-status={embedStatus}>
   <div class="video-placeholder"><p>{embedStatus === 'unavailable' ? 'วิดีโอนี้ไม่พร้อมเล่นบนเว็บไซต์' : 'กดเพื่อโหลดวิดีโอจาก YouTube'}</p>{embedStatus === 'allowed' && <button type="button" class="button video-load">เล่นวิดีโอ</button>}</div>
 </div>
-<p class="video-fallback">หากเล่นไม่ได้ <a href={youtube} target="_blank" rel="noopener noreferrer">เปิดบน YouTube ↗</a></p>
+<p class="video-fallback">หากเล่นไม่ได้ <a href={youtube} target="_blank" rel="noopener noreferrer">เปิดบน YouTube <Icon name="arrow-up-right" size={16}/></a></p>
 <script>document.querySelectorAll<HTMLElement>('.video-player').forEach((player)=>{const button=player.querySelector<HTMLButtonElement>('.video-load');button?.addEventListener('click',()=>{const id=player.dataset.id;const frame=document.createElement('iframe');frame.src=`https://www.youtube-nocookie.com/embed/${id}?rel=0`;frame.title=player.dataset.title||'YouTube video';frame.allow='accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(frame);});});</script>

@@ -7,6 +7,7 @@ contentType: video
 categories: [history]
 tags: [qa]
 author: QA Fixture
+thumbnail: /video-placeholder.svg
 seriesId: islamic-reflections
 episodeNumber: 1
 createdDate: 2026-12-02
@@ -18,6 +19,7 @@ reviewedDate: 2026-12-02
 references: [{label: Synthetic QA fixture}]
 ownershipType: selected
 youtubeVideoId: lmnopqrstuv
+duration: '00:45'
 originalChannel: QA Fixture Channel
 contentOwner: QA Fixture
 sourceUrl: https://www.youtube.com/watch?v=lmnopqrstuv

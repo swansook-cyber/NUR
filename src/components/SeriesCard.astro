@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+const { item, count = 0 } = Astro.props;
+const cover = 'cover' in item && item.cover ? item.cover : '/series-cover.svg';
+---
+<a class="series-card" href={`/series/${item.id}/`}>
+  <span class="series-cover"><img src={cover} alt="" loading="lazy" decoding="async"/></span>
+  <span class="series-card-body">
+    <strong>{item.th}</strong>
+    <span class="series-english" lang="en">{item.title}</span>
+    <span class="series-description">{item.description}</span>
+    <span class="series-count"><Icon name="book" size={17}/>{count > 0 ? `${count} ตอนที่เผยแพร่` : 'ยังไม่มีตอนเผยแพร่'}</span>
+  </span>
+</a>

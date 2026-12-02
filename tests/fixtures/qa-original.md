@@ -7,6 +7,7 @@ contentType: video
 categories: [intro, daily-life]
 tags: [qa]
 author: QA Fixture
+thumbnail: /video-placeholder.svg
 seriesId: islamic-reflections
 episodeNumber: 2
 createdDate: 2026-12-02
@@ -18,6 +19,7 @@ reviewedDate: 2026-12-02
 references: [{label: Synthetic QA fixture}]
 ownershipType: original
 youtubeVideoId: abcdefghijk
+duration: '04:32'
 contentOwner: QA Fixture
 sourceUrl: https://www.youtube.com/watch?v=abcdefghijk
 attribution: Synthetic QA fixture only

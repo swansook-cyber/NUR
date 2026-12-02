@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Abstract video placeholder">
+  <rect width="640" height="360" fill="#123B32"/>
+  <path d="M58 360V205C58 60 176-58 321-58S584 60 584 205v155" fill="none" stroke="#C4A46B" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M130 360V205c0-105 85-190 190-190s190 85 190 190v155" fill="#1E5043"/>
+  <path d="M196 360V209c0-68 55-123 123-123s123 55 123 123v151" fill="#285F50"/>
+  <circle cx="320" cy="183" r="51" fill="#F5F1E8" fill-opacity=".15" stroke="#C4A46B"/>
+  <path d="m308 157 35 26-35 26z" fill="#F5F1E8"/>
+</svg>

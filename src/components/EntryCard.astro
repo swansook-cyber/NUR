@@ -1,6 +1,23 @@
 ---
-import {categoryName} from '../lib/taxonomy';
-const {entry} = Astro.props;
-const href = entry.data.contentType === 'video' ? `/videos/${entry.data.slug}/` : `/articles/${entry.data.slug}/`;
+import Icon from './Icon.astro';
+import { categoryName } from '../lib/taxonomy';
+const { entry } = Astro.props;
+const isVideo = entry.data.contentType === 'video';
+const href = isVideo ? `/videos/${entry.data.slug}/` : `/articles/${entry.data.slug}/`;
+const cover = entry.data.thumbnail || (isVideo ? '/video-placeholder.svg' : '/series-cover.svg');
+const owner = entry.data.ownershipType === 'original' ? 'NUR Originals' : 'วิดีโอคัดสรร';
+const channel = entry.data.originalChannel || entry.data.contentOwner;
 ---
-<article class="entry-card" data-pagefind-body><div class="entry-media"><span>{entry.data.contentType === 'video' ? 'วิดีโอ' : 'บทความ'}</span></div><div class="entry-meta">{entry.data.categories.map((category:string)=><span>{categoryName(category)}</span>)}</div><h3><a href={href}>{entry.data.title}</a></h3><p>{entry.data.description}</p><div class="entry-end"><span>{entry.data.author}</span><span>{entry.data.publishedDate?.toLocaleDateString('th-TH')}</span></div></article>
+<article class:list={['entry-card', isVideo && 'entry-card-video']} data-pagefind-body>
+  <a class:list={['entry-media', isVideo && 'video-media', entry.data.orientation === 'portrait' && 'portrait-media']} href={href} aria-label={`ดู${isVideo ? 'วิดีโอ' : 'เนื้อหา'} ${entry.data.title}`}>
+    <img src={cover} alt="" loading="lazy" decoding="async" />
+    {isVideo && <span class="media-owner">{owner}</span>}
+    {isVideo && entry.data.thumbnail && <span class="media-play"><Icon name="play" size={24} /></span>}
+    {isVideo && entry.data.orientation === 'portrait' && <span class="media-orientation">แนวตั้ง</span>}
+    {isVideo && entry.data.duration && <span class="media-duration"><Icon name="clock" size={14} />{entry.data.duration}</span>}
+  </a>
+  <div class="entry-meta">{entry.data.categories.map((category:string) => <span>{categoryName(category)}</span>)}</div>
+  <h3><a href={href}>{entry.data.title}</a></h3>
+  <p>{entry.data.description}</p>
+  <div class="entry-end"><span>{isVideo ? channel : entry.data.author}</span><span>{entry.data.publishedDate?.toLocaleDateString('th-TH')}</span></div>
+</article>

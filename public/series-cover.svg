@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Abstract editorial cover">
+  <rect width="600" height="360" fill="#123B32"/>
+  <path d="M66 360V219C66 90 170-14 299-14S532 90 532 219v141" fill="none" stroke="#C4A46B" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M130 360V219c0-93 76-169 169-169s169 76 169 169v141" fill="#1B4E42"/>
+  <path d="M188 360V220c0-61 50-111 111-111s111 50 111 111v140" fill="#2C6756"/>
+  <path d="M248 360V225c0-28 23-51 51-51s51 23 51 51v135" fill="#123B32"/>
+  <path d="M0 334h600" stroke="#C4A46B" stroke-opacity=".45" stroke-width="2"/>
+</svg>
