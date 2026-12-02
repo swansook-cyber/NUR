@@ -8,6 +8,7 @@ const {
   structuredData,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const socialImage = new URL('/brand/facebook-cover.png', Astro.site).toString();
 const nav = [
   ['/', 'หน้าแรก'],
   ['/library/', 'คลังความรู้'],
@@ -29,8 +30,13 @@ const nav = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1640" />
+    <meta property="og:image:height" content="624" />
+    <meta property="og:image:alt" content="NUR — แสงแห่งความรู้" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
+    <link rel="icon" type="image/x-icon" href="/brand/favicon.ico" />
     <link rel="alternate" type="application/rss+xml" title="NUR RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,9 +47,9 @@ const nav = [
     <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="NUR หน้าแรก">
-          <span class="brand-name">NUR<span class="brand-dot">.</span></span>
-          <span class="brand-th">แสงแห่งความรู้</span>
+        <a class="brand brand-header" href="/" aria-label="NUR หน้าแรก">
+          <img class="brand-horizontal" src="/brand/nur-horizontal.svg" width="1200" height="360" alt="NUR — แสงแห่งความรู้" />
+          <img class="brand-icon" src="/brand/nur-icon.svg" width="512" height="512" alt="" />
         </a>
         <nav aria-label="เมนูหลัก" class="primary-nav">
           {nav.map(([href,label]) => <a href={href} aria-current={Astro.url.pathname===href?'page':undefined}>{label}</a>)}
@@ -63,7 +69,7 @@ const nav = [
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-intro">
-          <a class="brand footer-brand" href="/"><span class="brand-name">NUR<span class="brand-dot">.</span></span><span class="brand-th">แสงแห่งความรู้</span></a>
+          <a class="brand footer-brand" href="/" aria-label="NUR หน้าแรก"><img src="/brand/nur-dark.svg" width="1000" height="1000" alt="" loading="lazy" /></a>
           <p>เรียนรู้อิสลาม เข้าใจชีวิต</p>
           <small>A VelaLab Initiative</small>
         </div>

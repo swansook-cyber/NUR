@@ -95,3 +95,22 @@
   .brand-name{font-size:1.5rem}
   .category-link{font-size:.8rem}
 }
+
+/* Approved Design 02 master assets for private UAT; artwork remains unmodified. */
+.brand-header{display:inline-flex;align-items:center;justify-content:center;padding:.18rem .55rem;background:var(--ivory);border-radius:4px;line-height:0}
+.brand-horizontal{display:block;width:170px;height:auto}
+.brand-icon{display:none}
+.footer-brand{display:inline-block;line-height:0}
+.footer-brand img{display:block;width:110px;height:auto}
+.about-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,290px);align-items:start;gap:clamp(2rem,6vw,5rem)}
+.about-brand{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+@media(max-width:850px){
+  .brand-header{width:44px;height:44px;padding:0;background:transparent}
+  .brand-horizontal{display:none}
+  .brand-icon{display:block;width:44px;height:44px}
+}
+@media(max-width:600px){
+  .footer-brand img{width:88px}
+  .about-layout{grid-template-columns:1fr}
+  .about-brand{width:min(100%,240px);margin-inline:auto}
+}
