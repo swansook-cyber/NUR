@@ -1,6 +1,6 @@
 # NUR — แสงแห่งความรู้
 
-Thai Islamic media and knowledge platform. A VelaLab Initiative. Website V1.1 is in UAT; no religious content has been approved for publication.
+Thai Islamic media and knowledge platform. A VelaLab Initiative. Website V1.2.1 is in private UAT; no religious content has been approved for publication. Master brand assets remain pending final Arabic review.
 
 ## Run locally
 

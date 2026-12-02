@@ -18,3 +18,6 @@ The abstract arch, series cover, and video placeholder SVGs in `public/` were au
 
 ## V1.2 brand placement
 The desktop header uses `public/brand/nur-horizontal.svg` at its intrinsic 1200:360 ratio on an ivory surface for contrast against the emerald masthead. At 850px and below, `nur-icon.svg` occupies the existing 44px header slot. The footer uses the light `nur-dark.svg` against charcoal; About NUR uses `nur-main.svg` on an ivory surface. `brand/favicon.ico` is the favicon, and `brand/facebook-cover.png` is the 1640×624 Open Graph/Twitter preview. All assets are the supplied originals. No logo geometry or Arabic lettering was edited. Social crop remains subject to platform preview and final Arabic approval.
+
+## V1.2.1 brand polish
+The header now pairs the supplied `nur-icon.svg` symbol with separate, visible “NUR” and “แสงแห่งความรู้” text at every viewport. The icon artwork and Arabic lettering remain untouched. The homepage About panel uses the supplied light `nur-dark.svg` against the existing emerald surface. The footer logo and the separate About page logo remain unchanged. Final Arabic review is still pending; these assets remain private-UAT-only.

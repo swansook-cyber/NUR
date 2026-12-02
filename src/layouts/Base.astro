@@ -48,8 +48,8 @@ const nav = [
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand brand-header" href="/" aria-label="NUR หน้าแรก">
-          <img class="brand-horizontal" src="/brand/nur-horizontal.svg" width="1200" height="360" alt="NUR — แสงแห่งความรู้" />
-          <img class="brand-icon" src="/brand/nur-icon.svg" width="512" height="512" alt="" />
+          <img class="brand-symbol" src="/brand/nur-icon.svg" width="512" height="512" alt="" />
+          <span class="brand-title"><strong>NUR</strong><span>แสงแห่งความรู้</span></span>
         </a>
         <nav aria-label="เมนูหลัก" class="primary-nav">
           {nav.map(([href,label]) => <a href={href} aria-current={Astro.url.pathname===href?'page':undefined}>{label}</a>)}

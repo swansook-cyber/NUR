@@ -96,18 +96,25 @@
   .category-link{font-size:.8rem}
 }
 
-/* Approved Design 02 master assets for private UAT; artwork remains unmodified. */
-.brand-header{display:inline-flex;align-items:center;justify-content:center;padding:.18rem .55rem;background:var(--ivory);border-radius:4px;line-height:0}
-.brand-horizontal{display:block;width:170px;height:auto}
-.brand-icon{display:none}
+/* Supplied Design 02 master assets for private UAT; artwork remains unmodified. */
+.brand-header{display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.55rem;min-width:0;min-height:48px}
+.site-header .brand-header{justify-content:flex-start}
+.brand-symbol{display:block;flex:none;width:50px;height:50px}
+.brand-title{display:flex;flex-direction:column;gap:.1rem;min-width:0;white-space:nowrap;line-height:1.15}
+.brand-title strong{font-family:Georgia,serif;font-size:1.65rem;letter-spacing:.065em;color:var(--paper)}
+.brand-title span{font-size:.75rem;letter-spacing:.01em;color:#e8e4d7}
 .footer-brand{display:inline-block;line-height:0}
 .footer-brand img{display:block;width:110px;height:auto}
 .about-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,290px);align-items:start;gap:clamp(2rem,6vw,5rem)}
 .about-brand{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.brand-panel{align-items:center;text-align:center;gap:.35rem}
+.editorial-panel>img.brand-panel-logo{position:static;width:min(100%,215px);height:auto;opacity:1;pointer-events:auto}
+.brand-panel p{margin:.1rem 0 .4rem}
 @media(max-width:850px){
-  .brand-header{width:44px;height:44px;padding:0;background:transparent}
-  .brand-horizontal{display:none}
-  .brand-icon{display:block;width:44px;height:44px}
+  .brand-header{min-height:44px}
+  .brand-symbol{width:48px;height:48px}
+  .brand-title strong{font-size:1.5rem}
+  .brand-title span{font-size:.75rem}
 }
 @media(max-width:600px){
   .footer-brand img{width:88px}
