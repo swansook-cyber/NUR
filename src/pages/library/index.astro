@@ -1,5 +1,47 @@
 ---
-import Base from '../../layouts/Base.astro';import EntryCard from '../../components/EntryCard.astro';import EmptyState from '../../components/EmptyState.astro';import {publicEntries} from '../../lib/content';import {categories} from '../../lib/taxonomy';
-const entries=await publicEntries();
+import Base from '../../layouts/Base.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { publicEntries } from '../../lib/content';
+import { categories, series } from '../../lib/taxonomy';
+const entries = await publicEntries();
+const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a,b) => a.localeCompare(b,'th'));
 ---
-<Base title="คลังความรู้ | NUR" description="สำรวจคลังความรู้อิสลามของ NUR ตามหมวดและประเภทเนื้อหา"><div class="page-head"><div class="container"><div class="breadcrumbs"><a href="/">หน้าแรก</a> / คลังความรู้</div><h1>คลังความรู้</h1><p>ค้นพบหัวข้อที่สนใจจากเนื้อหาที่ผ่านการตรวจทานแล้ว</p></div></div><section class="section"><div class="container"><div class="filters"><label>หมวดความรู้<select id="category"><option value="">ทุกหมวด</option>{categories.map(([id,name])=><option value={id}>{name}</option>)}</select></label><label>ประเภท<select id="type"><option value="">ทุกประเภท</option><option value="article">บทความ</option><option value="knowledge">ความรู้</option><option value="video">วิดีโอ</option></select></label></div><div class="entry-grid" id="results">{entries.map(e=><div data-category={e.data.categories.join(' ')} data-type={e.data.contentType} data-tags={e.data.tags.join(' ')}><EntryCard entry={e}/></div>)}</div><p id="filter-empty" class="notice" hidden>ไม่พบเนื้อหาที่ตรงกับตัวกรองนี้</p>{entries.length===0&&<EmptyState/>}</div></section><script>const category=document.querySelector<HTMLSelectElement>('#category')!,type=document.querySelector<HTMLSelectElement>('#type')!,items=[...document.querySelectorAll<HTMLElement>('#results>div')];const params=new URLSearchParams(location.search);category.value=params.get('category')||'';type.value=params.get('type')||'';function filter(){let count=0;items.forEach(item=>{const visible=(!category.value||item.dataset.category?.split(' ').includes(category.value))&&(!type.value||item.dataset.type===type.value);item.hidden=!visible;if(visible)count++});document.querySelector<HTMLElement>('#filter-empty')!.hidden=count>0||items.length===0;const query=new URLSearchParams();if(category.value)query.set('category',category.value);if(type.value)query.set('type',type.value);history.replaceState(null,'',location.pathname+(query.size?'?'+query:''))}category.addEventListener('change',filter);type.addEventListener('change',filter);filter();</script></Base>
+<Base title="คลังความรู้ | NUR" description="สำรวจคลังความรู้อิสลามของ NUR ตามหมวดและประเภทเนื้อหา">
+  <div class="page-head"><div class="container"><div class="breadcrumbs"><a href="/">หน้าแรก</a> / คลังความรู้</div><h1>คลังความรู้</h1><p>ค้นพบหัวข้อที่สนใจจากเนื้อหาที่ผ่านการตรวจทานแล้ว</p></div></div>
+  <section class="section"><div class="container">
+    <div class="filters">
+      <label>หมวดความรู้<select id="category"><option value="">ทุกหมวด</option>{categories.map(([id,name])=><option value={id}>{name}</option>)}</select></label>
+      <label>ประเภท<select id="type"><option value="">ทุกประเภท</option><option value="article">บทความ</option><option value="knowledge">ความรู้</option><option value="video">วิดีโอ</option></select></label>
+      <label>แท็ก<select id="tag"><option value="">ทุกแท็ก</option>{tags.map(tag=><option value={tag}>{tag}</option>)}</select></label>
+      <label>ชุดการเรียนรู้<select id="series"><option value="">ทุกชุด</option>{series.map(item=><option value={item.id}>{item.th}</option>)}</select></label>
+    </div>
+    <div class="entry-grid" id="results">{entries.map(entry=><div data-category={entry.data.categories.join(' ')} data-type={entry.data.contentType} data-tags={entry.data.tags.join('|')} data-series={entry.data.seriesId||''}><EntryCard entry={entry}/></div>)}</div>
+    <p id="filter-empty" class="notice" hidden>ไม่พบเนื้อหาที่ตรงกับตัวกรองนี้</p>
+    {entries.length===0&&<EmptyState/>}
+  </div></section>
+  <script>
+    const fields = ['category','type','tag','series'] as const;
+    const controls = Object.fromEntries(fields.map(id=>[id,document.querySelector<HTMLSelectElement>(`#${id}`)!])) as Record<typeof fields[number],HTMLSelectElement>;
+    const items = [...document.querySelectorAll<HTMLElement>('#results>div')];
+    const params = new URLSearchParams(location.search);
+    fields.forEach(id=>{controls[id].value=params.get(id)||''});
+    function filter(){
+      let count=0;
+      for(const item of items){
+        const visible=(!controls.category.value||item.dataset.category?.split(' ').includes(controls.category.value))
+          &&(!controls.type.value||item.dataset.type===controls.type.value)
+          &&(!controls.tag.value||item.dataset.tags?.split('|').includes(controls.tag.value))
+          &&(!controls.series.value||item.dataset.series===controls.series.value);
+        item.hidden=!visible;
+        if(visible)count++;
+      }
+      document.querySelector<HTMLElement>('#filter-empty')!.hidden=count>0||items.length===0;
+      const query=new URLSearchParams();
+      fields.forEach(id=>{if(controls[id].value)query.set(id,controls[id].value)});
+      history.replaceState(null,'',location.pathname+(query.size?'?'+query:''));
+    }
+    fields.forEach(id=>controls[id].addEventListener('change',filter));
+    filter();
+  </script>
+</Base>
