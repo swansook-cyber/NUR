@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro';import {series} from '../../lib/taxonomy';
+---
+<Base title="ชุดการเรียนรู้ | NUR"><div class="page-head"><div class="container"><h1>ชุดการเรียนรู้</h1><p>เส้นทางการเรียนรู้ที่จัดเรียงเป็นตอน</p></div></div><section class="section"><div class="container series-list">{series.map(s=><a class="series-item" href={`/series/${s.id}/`}><strong>{s.th}</strong><span>{s.title} — {s.description}</span></a>)}</div></section></Base>

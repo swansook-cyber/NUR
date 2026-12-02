@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';import EmptyState from '../../components/EmptyState.astro';import EntryCard from '../../components/EntryCard.astro';import {series} from '../../lib/taxonomy';import {publicEntries} from '../../lib/content';
+export function getStaticPaths(){return series.map(s=>({params:{id:s.id},props:{item:s}}))}
+const {item}=Astro.props;const entries=(await publicEntries()).filter(e=>e.data.seriesId===item.id).sort((a,b)=>(a.data.episodeNumber||0)-(b.data.episodeNumber||0));
+---
+<Base title={`${item.th} | NUR`}><div class="page-head"><div class="container"><div class="breadcrumbs"><a href="/series/">ชุดการเรียนรู้</a> / {item.th}</div><h1>{item.th}</h1><p>{item.description}</p></div></div><section class="section"><div class="container">{entries.length?<div class="entry-grid">{entries.map(e=><EntryCard entry={e}/>)}</div>:<EmptyState title="ชุดนี้ยังไม่มีตอนที่เผยแพร่"/>}</div></section></Base>

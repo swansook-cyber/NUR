@@ -1,0 +1,6 @@
+---
+import {categoryName} from '../lib/taxonomy';
+const {entry} = Astro.props;
+const href = entry.data.contentType === 'video' ? `/videos/${entry.data.slug}/` : `/articles/${entry.data.slug}/`;
+---
+<article class="entry-card" data-pagefind-body><div class="entry-media"><span>{entry.data.contentType === 'video' ? 'วิดีโอ' : 'บทความ'}</span></div><div class="entry-meta">{entry.data.categories.map((category:string)=><span>{categoryName(category)}</span>)}</div><h3><a href={href}>{entry.data.title}</a></h3><p>{entry.data.description}</p><div class="entry-end"><span>{entry.data.author}</span><span>{entry.data.publishedDate?.toLocaleDateString('th-TH')}</span></div></article>

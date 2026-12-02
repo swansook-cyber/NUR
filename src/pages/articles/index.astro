@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro';import EntryCard from '../../components/EntryCard.astro';import EmptyState from '../../components/EmptyState.astro';import {publicEntries} from '../../lib/content';const entries=(await publicEntries()).filter(e=>e.data.contentType==='article');
+---
+<Base title="บทความ | NUR"><div class="page-head"><div class="container"><h1>บทความ</h1><p>บทความที่ผ่านการตรวจทาน พร้อมแหล่งอ้างอิง</p></div></div><section class="section"><div class="container">{entries.length?<div class="entry-grid">{entries.map(e=><EntryCard entry={e}/>)}</div>:<EmptyState/>}</div></section></Base>

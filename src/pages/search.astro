@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="ค้นหา | NUR" description="ค้นหาเนื้อหาที่เผยแพร่แล้วบน NUR">
+  <div class="page-head"><div class="container"><h1>ค้นหา</h1><p>ค้นหาเนื้อหาที่ผ่านการตรวจทานและเผยแพร่แล้ว</p></div></div>
+  <section class="section"><div class="container"><label for="query">คำค้น</label><br/><input class="search-input" id="query" type="search" placeholder="พิมพ์คำค้นภาษาไทยหรืออาหรับ" autocomplete="off"/><p id="search-status" role="status">เริ่มพิมพ์เพื่อค้นหา</p><div id="search-results" class="entry-grid"></div></div></section>
+  <script>
+    let pagefind: any;
+    let timer: number;
+    const input = document.querySelector<HTMLInputElement>('#query')!;
+    const results = document.querySelector<HTMLElement>('#search-results')!;
+    const status = document.querySelector<HTMLElement>('#search-status')!;
+    input.value = new URLSearchParams(location.search).get('q') || '';
+    async function run() {
+      const q = input.value.trim();
+      history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+      results.replaceChildren();
+      if (!q) { status.textContent = 'เริ่มพิมพ์เพื่อค้นหา'; return; }
+      status.textContent = 'กำลังค้นหา…';
+      try {
+        const modulePath = '/pagefind/pagefind.js';
+        pagefind ??= await import(/* @vite-ignore */ modulePath);
+        const search = await pagefind.search(q);
+        status.textContent = search.results.length ? `พบ ${search.results.length} รายการ` : 'ไม่พบเนื้อหาที่ตรงกับคำค้น';
+        for (const match of search.results) {
+          const data = await match.data();
+          const article = document.createElement('article');
+          article.className = 'entry-card';
+          const heading = document.createElement('h3');
+          const link = document.createElement('a');
+          link.href = data.url;
+          link.textContent = data.meta.title;
+          heading.append(link);
+          const summary = document.createElement('p');
+          summary.textContent = data.excerpt.replace(/<[^>]*>/g, '');
+          article.append(heading, summary);
+          results.append(article);
+        }
+      } catch { status.textContent = 'ระบบค้นหายังไม่พร้อม กรุณาลองใหม่หลังเปิด Production Build'; }
+    }
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 250); });
+    if (input.value) run();
+  </script>
+</Base>
